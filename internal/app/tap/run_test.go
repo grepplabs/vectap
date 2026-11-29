@@ -532,6 +532,10 @@ func (f *fakeTapClient) Topology(context.Context, string, vectorapi.TopologyRequ
 	return nil, nil
 }
 
+func (f *fakeTapClient) GetCapabilities(context.Context, string) (*vectorapi.GetCapabilitiesResponse, error) {
+	return nil, nil
+}
+
 type tapPlan struct {
 	events []vectorapi.TapEvent
 	errs   []error
@@ -572,6 +576,10 @@ func (f *fakeFlakyTapClient) Components(context.Context, string, vectorapi.Compo
 }
 
 func (f *fakeFlakyTapClient) Topology(context.Context, string, vectorapi.TopologyRequest) ([]vectorapi.TopologyComponent, error) {
+	return nil, nil
+}
+
+func (f *fakeFlakyTapClient) GetCapabilities(context.Context, string) (*vectorapi.GetCapabilitiesResponse, error) {
 	return nil, nil
 }
 
