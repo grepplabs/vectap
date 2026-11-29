@@ -17,7 +17,7 @@ sources:
     enabled: true
     apply_defaults: false
     endpoint:
-      url: http://127.0.0.1:8686/graphql
+      url: http://127.0.0.1:8686
     outputs_of:
       - source.my_logs
     local_filters:

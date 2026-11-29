@@ -17,8 +17,7 @@ sources:
       namespace: observability
       selector: app=vector
 
-  - name: legacy-direct
+  - name: local-direct
     type: direct
-    api: graphql
     endpoint:
-      url: http://127.0.0.1:8686/graphql
+      url: http://127.0.0.1:8686

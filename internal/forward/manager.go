@@ -88,7 +88,7 @@ func (m *PortForwardManager) Start(ctx context.Context, target targets.Target) (
 			TargetID:    target.ID,
 			LocalPort:   localPort,
 			RemotePort:  target.RemotePort,
-			EndpointURL: fmt.Sprintf("http://127.0.0.1:%d/graphql", localPort),
+			EndpointURL: fmt.Sprintf("http://127.0.0.1:%d", localPort),
 		}, nil
 	case err := <-errCh:
 		closeStop()

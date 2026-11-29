@@ -35,7 +35,7 @@ func TestTapConfigFromKoanfDefaultAPIResolution(t *testing.T) {
 func TestTapConfigFromKoanfCLIOverridesDefaultAPI(t *testing.T) {
 	v := koanf.New(".")
 	setK(v, "defaults.type", runconfig.SourceTypeDirect)
-	setK(v, "defaults.api", string(runconfig.VectorAPIGraphQL))
+	setK(v, "defaults.api", string(runconfig.VectorAPIGrpc))
 	setK(v, "defaults.direct_url", runconfig.DefaultDirectURL)
 	setK(v, "defaults.discovery.namespace", runconfig.DefaultNamespace)
 	setK(v, "defaults.format", runconfig.FormatText)
@@ -52,7 +52,7 @@ func TestTapConfigFromKoanfCLIOverridesDefaultAPI(t *testing.T) {
 func TestTapConfigFromKoanfPerSourceAPIOverridesTopLevel(t *testing.T) {
 	v := koanf.New(".")
 	setK(v, "defaults.type", runconfig.SourceTypeDirect)
-	setK(v, "defaults.api", string(runconfig.VectorAPIGraphQL))
+	setK(v, "defaults.api", string(runconfig.VectorAPIGrpc))
 	setK(v, "defaults.direct_url", runconfig.DefaultDirectURL)
 	setK(v, "defaults.discovery.namespace", runconfig.DefaultNamespace)
 	setK(v, "defaults.format", runconfig.FormatText)
@@ -65,7 +65,7 @@ func TestTapConfigFromKoanfPerSourceAPIOverridesTopLevel(t *testing.T) {
 		{
 			"name": "src-a",
 			"type": runconfig.SourceTypeDirect,
-			"api":  string(runconfig.VectorAPIGraphQL),
+			"api":  string(runconfig.VectorAPIGrpc),
 			"endpoint": map[string]any{
 				"url": runconfig.DefaultDirectURL,
 			},
@@ -76,7 +76,7 @@ func TestTapConfigFromKoanfPerSourceAPIOverridesTopLevel(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, string(runconfig.VectorAPIGrpc), cfg.API)
 	require.Len(t, cfg.Sources, 1)
-	require.Equal(t, string(runconfig.VectorAPIGraphQL), cfg.Sources[0].API)
+	require.Equal(t, string(runconfig.VectorAPIGrpc), cfg.Sources[0].API)
 }
 
 func TestTapConfigFromKoanfRejectsInvalidAPI(t *testing.T) {
@@ -88,16 +88,16 @@ func TestTapConfigFromKoanfRejectsInvalidAPI(t *testing.T) {
 	setK(v, "defaults.transport.vector_port", runconfig.DefaultVectorPort)
 	setK(v, "defaults.transport.interval", runconfig.DefaultTapInterval)
 	setK(v, "defaults.transport.limit", runconfig.DefaultTapLimit)
-	setK(v, "api", "bad-api")
+	setK(v, "api", "graphql")
 
 	_, err := tapConfigFromKoanf(v)
-	require.EqualError(t, err, `unsupported api "bad-api"`)
+	require.EqualError(t, err, `unsupported api "graphql"`)
 }
 
 func TestTapConfigFromKoanfDefaultsFallback(t *testing.T) {
 	v := koanf.New(".")
 	setK(v, "defaults.type", "kubernetes")
-	setK(v, "defaults.direct_url", "http://10.0.0.1:8686/graphql")
+	setK(v, "defaults.direct_url", "http://10.0.0.1:8686")
 	setK(v, "defaults.discovery.namespace", "obs")
 	setK(v, "defaults.discovery.selector", "app=vector")
 	setK(v, "defaults.cluster.kubeconfig", "/tmp/kubeconfig")
@@ -118,7 +118,7 @@ func TestTapConfigFromKoanfDefaultsFallback(t *testing.T) {
 	cfg, err := tapConfigFromKoanf(v)
 	require.NoError(t, err)
 	require.Equal(t, runconfig.SourceTypeKubernetes, cfg.Type)
-	require.Equal(t, []string{"http://10.0.0.1:8686/graphql"}, cfg.DirectURLs)
+	require.Equal(t, []string{"http://10.0.0.1:8686"}, cfg.DirectURLs)
 	require.Equal(t, "obs", cfg.Namespace)
 	require.Equal(t, "app=vector", cfg.LabelSelector)
 	require.Equal(t, "/tmp/kubeconfig", cfg.KubeConfigPath)
@@ -215,7 +215,7 @@ func TestLoadSourceConfigsSourceOverrides(t *testing.T) {
 			"name": "direct-a",
 			"type": "direct",
 			"endpoint": map[string]any{
-				"url": "http://10.0.0.2:8686/graphql",
+				"url": "http://10.0.0.2:8686",
 			},
 		},
 	})
@@ -239,7 +239,7 @@ func TestLoadSourceConfigsSourceOverrides(t *testing.T) {
 	require.Equal(t, "direct-a", sources[1].Name)
 	require.Equal(t, runconfig.FormatJSON, sources[1].Format)
 	require.True(t, sources[1].IncludeMeta)
-	require.Equal(t, []string{"http://10.0.0.2:8686/graphql"}, sources[1].DirectURLs)
+	require.Equal(t, []string{"http://10.0.0.2:8686"}, sources[1].DirectURLs)
 	require.Equal(t, 500, sources[1].Interval)
 	require.Equal(t, 100, sources[1].Limit)
 	require.True(t, sources[1].ApplyDefaults)
@@ -314,7 +314,7 @@ func TestResolveHelpersUseDefaultsWhenNoInput(t *testing.T) {
 func TestComponentsConfigFromKoanfDefaultsFallback(t *testing.T) {
 	v := koanf.New(".")
 	setK(v, "defaults.type", "kubernetes")
-	setK(v, "defaults.direct_url", "http://10.0.0.1:8686/graphql")
+	setK(v, "defaults.direct_url", "http://10.0.0.1:8686")
 	setK(v, "defaults.discovery.namespace", "obs")
 	setK(v, "defaults.discovery.selector", "app=vector")
 	setK(v, "defaults.cluster.kubeconfig", "/tmp/kubeconfig")
@@ -329,7 +329,7 @@ func TestComponentsConfigFromKoanfDefaultsFallback(t *testing.T) {
 	cfg, err := componentsConfigFromKoanf(v)
 	require.NoError(t, err)
 	require.Equal(t, runconfig.SourceTypeKubernetes, cfg.Type)
-	require.Equal(t, []string{"http://10.0.0.1:8686/graphql"}, cfg.DirectURLs)
+	require.Equal(t, []string{"http://10.0.0.1:8686"}, cfg.DirectURLs)
 	require.Equal(t, "obs", cfg.Namespace)
 	require.Equal(t, "app=vector", cfg.LabelSelector)
 	require.Equal(t, "/tmp/kubeconfig", cfg.KubeConfigPath)
@@ -363,7 +363,7 @@ func TestLoadComponentsSourceConfigsSourceOverrides(t *testing.T) {
 			"name": "direct-a",
 			"type": "direct",
 			"endpoint": map[string]any{
-				"url": "http://10.0.0.2:8686/graphql",
+				"url": "http://10.0.0.2:8686",
 			},
 		},
 	})
@@ -380,5 +380,5 @@ func TestLoadComponentsSourceConfigsSourceOverrides(t *testing.T) {
 	require.Equal(t, "direct-a", sources[1].Name)
 	require.Equal(t, runconfig.FormatYAML, sources[1].Format)
 	require.True(t, sources[1].IncludeMeta)
-	require.Equal(t, []string{"http://10.0.0.2:8686/graphql"}, sources[1].DirectURLs)
+	require.Equal(t, []string{"http://10.0.0.2:8686"}, sources[1].DirectURLs)
 }

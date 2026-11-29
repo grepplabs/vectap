@@ -6,7 +6,6 @@ const (
 	SourceTypeDirect     = "direct"
 	SourceTypeKubernetes = "kubernetes"
 
-	VectorAPIGraphQL VectorAPI = "graphql"
 	VectorAPIGrpc    VectorAPI = "grpc"
 	VectorDefaultAPI VectorAPI = VectorAPIGrpc
 

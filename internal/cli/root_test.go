@@ -151,12 +151,12 @@ func TestTapDefaults(t *testing.T) {
 }
 
 func TestTapExplicitFlags(t *testing.T) {
-	cfg := runTapCommand(t, "tap", "--type", "kubernetes", "--direct-url", "http://127.0.0.1:9999/graphql", "-n", "obs", "-l", "app=vector,role=agg", "--kubeconfig", "/tmp/kubeconfig", "--context", "kind-dev", "--outputs-of", "a, b", "--inputs-of", "x, y", "--local-filter", "+component.type:prometheus_*", "--local-filter", "-component.type:console", "--local-filter", "+re:component.type:^aws_.*$", "--local-filter", "-re:component.type:^console$", "--local-filter", "+component.kind:sink", "--local-filter", "-component.kind:source", "--local-filter", "+re:component.kind:^sink$", "--local-filter", "-re:component.kind:^source$", "--local-filter", "+name:component_*", "--local-filter", "-name:adaptive_*", "--local-filter", "+re:name:^component_.*", "--local-filter", "-re:name:^adaptive_.*", "--local-filter", "+tags.component_id:destination-*", "--local-filter", "-tags.component_id:debug-*", "--local-filter", "+re:tags.component_id:^dest-.*$", "--local-filter", "-re:tags.component_id:^prom_.*$", "--local-filter", "+tags.component_kind:sink", "--local-filter", "-tags.component_kind:source", "--local-filter", "+re:tags.component_kind:^sink$", "--local-filter", "-re:tags.component_kind:^source$", "--local-filter", "+tags.component_type:aws_*", "--local-filter", "-tags.component_type:console", "--local-filter", "+re:tags.component_type:^aws_.*$", "--local-filter", "-re:tags.component_type:^console$", "--local-filter", "+tags.host:vector-*", "--local-filter", "-tags.host:vector-9", "--local-filter", "+re:tags.host:^vector-[0-9]+$", "--local-filter", "-re:tags.host:^vector-9$", "--format", "json", "--no-color", "--vector-port", "9999", "--interval", "750", "--limit", "250", "--duration", "45s", "--include-meta")
+	cfg := runTapCommand(t, "tap", "--type", "kubernetes", "--direct-url", "http://127.0.0.1:9999", "-n", "obs", "-l", "app=vector,role=agg", "--kubeconfig", "/tmp/kubeconfig", "--context", "kind-dev", "--outputs-of", "a, b", "--inputs-of", "x, y", "--local-filter", "+component.type:prometheus_*", "--local-filter", "-component.type:console", "--local-filter", "+re:component.type:^aws_.*$", "--local-filter", "-re:component.type:^console$", "--local-filter", "+component.kind:sink", "--local-filter", "-component.kind:source", "--local-filter", "+re:component.kind:^sink$", "--local-filter", "-re:component.kind:^source$", "--local-filter", "+name:component_*", "--local-filter", "-name:adaptive_*", "--local-filter", "+re:name:^component_.*", "--local-filter", "-re:name:^adaptive_.*", "--local-filter", "+tags.component_id:destination-*", "--local-filter", "-tags.component_id:debug-*", "--local-filter", "+re:tags.component_id:^dest-.*$", "--local-filter", "-re:tags.component_id:^prom_.*$", "--local-filter", "+tags.component_kind:sink", "--local-filter", "-tags.component_kind:source", "--local-filter", "+re:tags.component_kind:^sink$", "--local-filter", "-re:tags.component_kind:^source$", "--local-filter", "+tags.component_type:aws_*", "--local-filter", "-tags.component_type:console", "--local-filter", "+re:tags.component_type:^aws_.*$", "--local-filter", "-re:tags.component_type:^console$", "--local-filter", "+tags.host:vector-*", "--local-filter", "-tags.host:vector-9", "--local-filter", "+re:tags.host:^vector-[0-9]+$", "--local-filter", "-re:tags.host:^vector-9$", "--format", "json", "--no-color", "--vector-port", "9999", "--interval", "750", "--limit", "250", "--duration", "45s", "--include-meta")
 
 	require.Equal(t, "obs", cfg.Namespace)
 	require.Equal(t, "app=vector,role=agg", cfg.LabelSelector)
 	require.Equal(t, "kubernetes", cfg.Type)
-	require.Equal(t, []string{"http://127.0.0.1:9999/graphql"}, cfg.DirectURLs)
+	require.Equal(t, []string{"http://127.0.0.1:9999"}, cfg.DirectURLs)
 	require.Equal(t, "/tmp/kubeconfig", cfg.KubeConfigPath)
 	require.Equal(t, "kind-dev", cfg.KubeContext)
 	require.Equal(t, []string{"a", "b"}, cfg.OutputsOf)
@@ -184,10 +184,10 @@ func TestTapRawFormatFlag(t *testing.T) {
 }
 
 func TestVectorTapPassThroughArgs(t *testing.T) {
-	cfg := runVectorCommand(t, "vector", "tap", "--type", "direct", "--direct-url", "http://127.0.0.1:8686/graphql", "--", "--interval", "250", "--limit", "5")
+	cfg := runVectorCommand(t, "vector", "tap", "--type", "direct", "--direct-url", "http://127.0.0.1:8686", "--", "--interval", "250", "--limit", "5")
 	require.Equal(t, vectorcmd.ModeTap, cfg.Mode)
 	require.Equal(t, []string{"--interval", "250", "--limit", "5"}, cfg.ExtraArgs)
-	require.Equal(t, []string{"http://127.0.0.1:8686/graphql"}, cfg.DirectURLs)
+	require.Equal(t, []string{"http://127.0.0.1:8686"}, cfg.DirectURLs)
 	require.Equal(t, "vector", cfg.VectorBin)
 	require.True(t, cfg.TapPrefix)
 	require.True(t, cfg.TapColor)
@@ -287,7 +287,7 @@ func TestTapEnvironmentBindings(t *testing.T) {
 	t.Setenv("VECTAP_NAMESPACE", "env-ns")
 	t.Setenv("VECTAP_SELECTOR", "app=env")
 	t.Setenv("VECTAP_TYPE", "kubernetes")
-	t.Setenv("VECTAP_DIRECT_URL", "http://127.0.0.1:7777/graphql")
+	t.Setenv("VECTAP_DIRECT_URL", "http://127.0.0.1:7777")
 	t.Setenv("VECTAP_KUBECONFIG", "/env/kubeconfig")
 	t.Setenv("VECTAP_CONTEXT", "env-context")
 	t.Setenv("VECTAP_VECTOR_PORT", "7777")
@@ -301,7 +301,7 @@ func TestTapEnvironmentBindings(t *testing.T) {
 	require.Equal(t, "env-ns", cfg.Namespace)
 	require.Equal(t, "app=env", cfg.LabelSelector)
 	require.Equal(t, "kubernetes", cfg.Type)
-	require.Equal(t, []string{"http://127.0.0.1:7777/graphql"}, cfg.DirectURLs)
+	require.Equal(t, []string{"http://127.0.0.1:7777"}, cfg.DirectURLs)
 	require.Equal(t, "/env/kubeconfig", cfg.KubeConfigPath)
 	require.Equal(t, "env-context", cfg.KubeContext)
 	require.Equal(t, 7777, cfg.VectorPort)

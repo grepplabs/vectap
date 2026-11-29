@@ -19,11 +19,11 @@ func TestGRPCDialTarget(t *testing.T) {
 		wantErr bool
 	}{
 		{name: "host-port", input: "127.0.0.1:6000", want: "127.0.0.1:6000", wantTLS: false},
-		{name: "http-url", input: "http://127.0.0.1:8686/graphql", want: "127.0.0.1:8686", wantTLS: false},
+		{name: "http-url", input: "http://127.0.0.1:8686", want: "127.0.0.1:8686", wantTLS: false},
 		{name: "https-url", input: "https://vector.example:9443/observability", want: "vector.example:9443", wantTLS: true},
 		{name: "target-with-path", input: "127.0.0.1:7000/some/path", want: "127.0.0.1:7000", wantTLS: false},
 		{name: "invalid-empty", input: "   ", wantErr: true},
-		{name: "invalid-url-no-host", input: "http:///graphql", wantErr: true},
+		{name: "invalid-url-no-host", input: "http://", wantErr: true},
 	}
 
 	for _, tt := range tests {
