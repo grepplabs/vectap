@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/logo.png" alt="vectap logo" width="400"/>
   <p>
-    <strong>CLI for streaming events from Vector observability endpoints (GraphQL and gRPC).</strong>
+    <strong>CLI for streaming events from Vector observability endpoints over gRPC.</strong>
   </p>
 </div>
 
@@ -24,10 +24,8 @@ It is designed to:
 
 ## Vector API compatibility
 
-- `vectap` supports both `graphql` and `grpc` API protocols.
-- Starting with Vector `v0.55.0`, GraphQL observability endpoints were removed and gRPC must be used.
-- For Vector `v0.55.0+`, use `api: grpc` (or `--api grpc`).
-- gRPC endpoints must not use the `/graphql` suffix. Use one of:
+- `vectap` uses the Vector gRPC observability API.
+- Use one of these endpoint formats:
   - `host:port` (for example `127.0.0.1:8686`)
   - `http://host:port` (plain transport)
   - `https://host:port` (TLS)
@@ -123,9 +121,9 @@ vectap --config vectap.yaml tap --all-sources
 vectap --config vectap.yaml tap --source eu-prod --source local
 ```
 
-### API protocol selection (`graphql` or `grpc`)
+### Vector API
 
-Select Vector API protocol globally and override per source:
+`vectap` uses gRPC for all sources. The optional `api` setting accepts only `grpc`:
 
 ```yaml
 defaults:
@@ -134,11 +132,6 @@ sources:
   - name: eu-prod
     type: kubernetes
     # uses defaults.api => grpc
-  - name: legacy-direct
-    type: direct
-    api: graphql
-    endpoint:
-      url: http://127.0.0.1:8686/graphql
 ```
 
 You can also override top-level API at runtime:

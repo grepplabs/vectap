@@ -38,7 +38,7 @@ func TestNormalizeVectorURL(t *testing.T) {
 		in   string
 		want string
 	}{
-		{in: "http://127.0.0.1:8686/graphql", want: "http://127.0.0.1:8686"},
+		{in: "http://127.0.0.1:8686", want: "http://127.0.0.1:8686"},
 		{in: "http://127.0.0.1:8686", want: "http://127.0.0.1:8686"},
 		{in: "127.0.0.1:8686", want: "127.0.0.1:8686"},
 	}
@@ -72,7 +72,7 @@ func TestRunnerVectorRunsAllDirectInvocations(t *testing.T) {
 	cfg := Config{
 		BaseConfig: runconfig.BaseConfig{
 			Type:       runconfig.SourceTypeDirect,
-			DirectURLs: []string{"http://127.0.0.1:8686/graphql", "http://127.0.0.1:8787"},
+			DirectURLs: []string{"http://127.0.0.1:8686", "http://127.0.0.1:8787"},
 			Namespace:  runconfig.DefaultNamespace,
 			Format:     runconfig.FormatText,
 			VectorPort: runconfig.DefaultVectorPort,

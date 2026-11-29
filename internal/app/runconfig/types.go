@@ -46,7 +46,7 @@ func (cfg BaseConfig) Validate() error {
 	if api == "" {
 		api = string(VectorDefaultAPI)
 	}
-	if err := ValidateAllowed("", "api", api, false, string(VectorAPIGraphQL), string(VectorAPIGrpc)); err != nil {
+	if err := ValidateAllowed("", "api", api, false, string(VectorAPIGrpc)); err != nil {
 		return err
 	}
 	if err := ValidateDirectURLs("", cfg.Type, SourceTypeDirect, cfg.DirectURLs); err != nil {
@@ -76,7 +76,7 @@ func (cfg BaseSourceConfig) Validate() error {
 	if api == "" {
 		api = string(VectorDefaultAPI)
 	}
-	if err := ValidateAllowed(cfg.Name, "api", api, false, string(VectorAPIGraphQL), string(VectorAPIGrpc)); err != nil {
+	if err := ValidateAllowed(cfg.Name, "api", api, false, string(VectorAPIGrpc)); err != nil {
 		return err
 	}
 	if err := ValidateDirectURLs(cfg.Name, cfg.Type, SourceTypeDirect, cfg.DirectURLs); err != nil {

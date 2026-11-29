@@ -42,7 +42,7 @@ func TestPortForwardManagerStartReturnsEndpointURL(t *testing.T) {
 	require.NoError(t, err)
 
 	require.Equal(t, 21001, session.LocalPort)
-	require.Equal(t, "http://127.0.0.1:21001/graphql", session.EndpointURL)
+	require.Equal(t, "http://127.0.0.1:21001", session.EndpointURL)
 }
 
 func TestPortForwardManagerStartClosesOnContextCancel(t *testing.T) {

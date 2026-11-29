@@ -293,8 +293,8 @@ func TestAddKubernetesSourceStreamsReconcilesDynamicTargets(t *testing.T) {
 
 	fwd := &fakeForwardManager{
 		sessions: map[string]*forward.Session{
-			"obs/vector-a": {TargetID: "obs/vector-a", EndpointURL: "http://127.0.0.1:21001/graphql"},
-			"obs/vector-b": {TargetID: "obs/vector-b", EndpointURL: "http://127.0.0.1:21002/graphql"},
+			"obs/vector-a": {TargetID: "obs/vector-a", EndpointURL: "http://127.0.0.1:21001"},
+			"obs/vector-b": {TargetID: "obs/vector-b", EndpointURL: "http://127.0.0.1:21002"},
 		},
 	}
 	newForwardManagerFromConfig = func(_, _ string) (forward.Manager, error) {
@@ -303,8 +303,8 @@ func TestAddKubernetesSourceStreamsReconcilesDynamicTargets(t *testing.T) {
 
 	client := &fakeTapClient{
 		eventsByEndpoint: map[string][]vectorapi.TapEvent{
-			"http://127.0.0.1:21001/graphql": {{ComponentID: "a", Message: "from-a"}},
-			"http://127.0.0.1:21002/graphql": {{ComponentID: "b", Message: "from-b"}},
+			"http://127.0.0.1:21001": {{ComponentID: "a", Message: "from-a"}},
+			"http://127.0.0.1:21002": {{ComponentID: "b", Message: "from-b"}},
 		},
 	}
 	r := &Runner{client: client}
@@ -359,7 +359,7 @@ func TestAddKubernetesSourceStreamsRetriesFailedStartWithoutNewSnapshot(t *testi
 
 	fwd := &fakeForwardManager{
 		sessions: map[string]*forward.Session{
-			"obs/vector-a": {TargetID: "obs/vector-a", EndpointURL: "http://127.0.0.1:21001/graphql"},
+			"obs/vector-a": {TargetID: "obs/vector-a", EndpointURL: "http://127.0.0.1:21001"},
 		},
 		startFailuresLeft: map[string]int{
 			"obs/vector-a": 1,
@@ -371,7 +371,7 @@ func TestAddKubernetesSourceStreamsRetriesFailedStartWithoutNewSnapshot(t *testi
 
 	client := &fakeTapClient{
 		eventsByEndpoint: map[string][]vectorapi.TapEvent{
-			"http://127.0.0.1:21001/graphql": {{ComponentID: "a", Message: "from-a"}},
+			"http://127.0.0.1:21001": {{ComponentID: "a", Message: "from-a"}},
 		},
 	}
 	r := &Runner{client: client}
@@ -417,7 +417,7 @@ func TestAddKubernetesSourceStreamsRestartsTargetAfterTapEndsUnexpectedly(t *tes
 
 	fwd := &fakeForwardManager{
 		sessions: map[string]*forward.Session{
-			"obs/vector-a": {TargetID: "obs/vector-a", EndpointURL: "http://127.0.0.1:21001/graphql"},
+			"obs/vector-a": {TargetID: "obs/vector-a", EndpointURL: "http://127.0.0.1:21001"},
 		},
 	}
 	newForwardManagerFromConfig = func(_, _ string) (forward.Manager, error) {
@@ -426,7 +426,7 @@ func TestAddKubernetesSourceStreamsRestartsTargetAfterTapEndsUnexpectedly(t *tes
 
 	client := &fakeFlakyTapClient{
 		tapPlans: map[string][]tapPlan{
-			"http://127.0.0.1:21001/graphql": {
+			"http://127.0.0.1:21001": {
 				{events: []vectorapi.TapEvent{{Message: "first"}}},
 				{events: []vectorapi.TapEvent{{Message: "second"}}},
 			},
@@ -532,6 +532,10 @@ func (f *fakeTapClient) Topology(context.Context, string, vectorapi.TopologyRequ
 	return nil, nil
 }
 
+func (f *fakeTapClient) GetCapabilities(context.Context, string) (*vectorapi.GetCapabilitiesResponse, error) {
+	return nil, nil
+}
+
 type tapPlan struct {
 	events []vectorapi.TapEvent
 	errs   []error
@@ -572,6 +576,10 @@ func (f *fakeFlakyTapClient) Components(context.Context, string, vectorapi.Compo
 }
 
 func (f *fakeFlakyTapClient) Topology(context.Context, string, vectorapi.TopologyRequest) ([]vectorapi.TopologyComponent, error) {
+	return nil, nil
+}
+
+func (f *fakeFlakyTapClient) GetCapabilities(context.Context, string) (*vectorapi.GetCapabilitiesResponse, error) {
 	return nil, nil
 }
 

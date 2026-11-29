@@ -26,6 +26,20 @@ func NewGRPCClient() *GRPCClient {
 	return &GRPCClient{}
 }
 
+func (c *GRPCClient) GetCapabilities(ctx context.Context, endpointURL string) (*GetCapabilitiesResponse, error) {
+	client, conn, err := c.newObservabilityClient(endpointURL)
+	if err != nil {
+		return nil, err
+	}
+	defer conn.Close() //nolint:errcheck
+
+	resp, err := client.GetCapabilities(ctx, &vectorpb.GetCapabilitiesRequest{})
+	if err != nil {
+		return nil, fmt.Errorf("grpc GetCapabilities: %w", err)
+	}
+	return resp, nil
+}
+
 func (c *GRPCClient) Tap(ctx context.Context, endpointURL string, req TapRequest) (<-chan TapEvent, <-chan error) {
 	events := make(chan TapEvent)
 	errCh := make(chan error, 1)

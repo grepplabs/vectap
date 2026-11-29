@@ -22,6 +22,7 @@ const (
 	ObservabilityService_GetMeta_FullMethodName                       = "/vector.observability.v1.ObservabilityService/GetMeta"
 	ObservabilityService_GetComponents_FullMethodName                 = "/vector.observability.v1.ObservabilityService/GetComponents"
 	ObservabilityService_GetAllocationTracingStatus_FullMethodName    = "/vector.observability.v1.ObservabilityService/GetAllocationTracingStatus"
+	ObservabilityService_GetCapabilities_FullMethodName               = "/vector.observability.v1.ObservabilityService/GetCapabilities"
 	ObservabilityService_StreamHeartbeat_FullMethodName               = "/vector.observability.v1.ObservabilityService/StreamHeartbeat"
 	ObservabilityService_StreamUptime_FullMethodName                  = "/vector.observability.v1.ObservabilityService/StreamUptime"
 	ObservabilityService_StreamComponentAllocatedBytes_FullMethodName = "/vector.observability.v1.ObservabilityService/StreamComponentAllocatedBytes"
@@ -41,6 +42,8 @@ type ObservabilityServiceClient interface {
 	GetComponents(ctx context.Context, in *GetComponentsRequest, opts ...grpc.CallOption) (*GetComponentsResponse, error)
 	// Check whether allocation tracing is active on this instance
 	GetAllocationTracingStatus(ctx context.Context, in *GetAllocationTracingStatusRequest, opts ...grpc.CallOption) (*GetAllocationTracingStatusResponse, error)
+	// Get capabilities of the Vector instance, including registered metric names and kinds
+	GetCapabilities(ctx context.Context, in *GetCapabilitiesRequest, opts ...grpc.CallOption) (*GetCapabilitiesResponse, error)
 	// Stream periodic heartbeat timestamps
 	StreamHeartbeat(ctx context.Context, in *StreamHeartbeatRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[StreamHeartbeatResponse], error)
 	// Stream uptime in seconds
@@ -86,6 +89,16 @@ func (c *observabilityServiceClient) GetAllocationTracingStatus(ctx context.Cont
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetAllocationTracingStatusResponse)
 	err := c.cc.Invoke(ctx, ObservabilityService_GetAllocationTracingStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *observabilityServiceClient) GetCapabilities(ctx context.Context, in *GetCapabilitiesRequest, opts ...grpc.CallOption) (*GetCapabilitiesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCapabilitiesResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_GetCapabilities_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -199,6 +212,8 @@ type ObservabilityServiceServer interface {
 	GetComponents(context.Context, *GetComponentsRequest) (*GetComponentsResponse, error)
 	// Check whether allocation tracing is active on this instance
 	GetAllocationTracingStatus(context.Context, *GetAllocationTracingStatusRequest) (*GetAllocationTracingStatusResponse, error)
+	// Get capabilities of the Vector instance, including registered metric names and kinds
+	GetCapabilities(context.Context, *GetCapabilitiesRequest) (*GetCapabilitiesResponse, error)
 	// Stream periodic heartbeat timestamps
 	StreamHeartbeat(*StreamHeartbeatRequest, grpc.ServerStreamingServer[StreamHeartbeatResponse]) error
 	// Stream uptime in seconds
@@ -227,6 +242,9 @@ func (UnimplementedObservabilityServiceServer) GetComponents(context.Context, *G
 }
 func (UnimplementedObservabilityServiceServer) GetAllocationTracingStatus(context.Context, *GetAllocationTracingStatusRequest) (*GetAllocationTracingStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAllocationTracingStatus not implemented")
+}
+func (UnimplementedObservabilityServiceServer) GetCapabilities(context.Context, *GetCapabilitiesRequest) (*GetCapabilitiesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCapabilities not implemented")
 }
 func (UnimplementedObservabilityServiceServer) StreamHeartbeat(*StreamHeartbeatRequest, grpc.ServerStreamingServer[StreamHeartbeatResponse]) error {
 	return status.Error(codes.Unimplemented, "method StreamHeartbeat not implemented")
@@ -317,6 +335,24 @@ func _ObservabilityService_GetAllocationTracingStatus_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ObservabilityService_GetCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCapabilitiesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).GetCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_GetCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).GetCapabilities(ctx, req.(*GetCapabilitiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ObservabilityService_StreamHeartbeat_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(StreamHeartbeatRequest)
 	if err := stream.RecvMsg(m); err != nil {
@@ -390,6 +426,10 @@ var ObservabilityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAllocationTracingStatus",
 			Handler:    _ObservabilityService_GetAllocationTracingStatus_Handler,
+		},
+		{
+			MethodName: "GetCapabilities",
+			Handler:    _ObservabilityService_GetCapabilities_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

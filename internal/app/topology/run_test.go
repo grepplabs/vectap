@@ -138,7 +138,7 @@ func TestStripMeta(t *testing.T) {
 
 func TestToListedTopologyInfersReverseLinks(t *testing.T) {
 	listed := toListedTopology(
-		directTarget(0, "http://127.0.0.1:8686/graphql"),
+		directTarget(0, "http://127.0.0.1:8686"),
 		"",
 		[]vectorapi.TopologyComponent{
 			{
@@ -196,6 +196,10 @@ func (topologyNoopClient) Components(context.Context, string, vectorapi.Componen
 
 func (topologyNoopClient) Topology(context.Context, string, vectorapi.TopologyRequest) ([]vectorapi.TopologyComponent, error) {
 	return []vectorapi.TopologyComponent{}, nil
+}
+
+func (topologyNoopClient) GetCapabilities(context.Context, string) (*vectorapi.GetCapabilitiesResponse, error) {
+	return nil, nil
 }
 
 func TestListSourceTopologyUsesSourceAPIClient(t *testing.T) {

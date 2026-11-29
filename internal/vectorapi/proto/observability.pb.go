@@ -22,6 +22,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type InternalMetricKind int32
+
+const (
+	InternalMetricKind_INTERNAL_METRIC_KIND_UNSPECIFIED InternalMetricKind = 0
+	InternalMetricKind_INTERNAL_METRIC_KIND_COUNTER     InternalMetricKind = 1
+	InternalMetricKind_INTERNAL_METRIC_KIND_GAUGE       InternalMetricKind = 2
+	InternalMetricKind_INTERNAL_METRIC_KIND_HISTOGRAM   InternalMetricKind = 3
+)
+
+// Enum value maps for InternalMetricKind.
+var (
+	InternalMetricKind_name = map[int32]string{
+		0: "INTERNAL_METRIC_KIND_UNSPECIFIED",
+		1: "INTERNAL_METRIC_KIND_COUNTER",
+		2: "INTERNAL_METRIC_KIND_GAUGE",
+		3: "INTERNAL_METRIC_KIND_HISTOGRAM",
+	}
+	InternalMetricKind_value = map[string]int32{
+		"INTERNAL_METRIC_KIND_UNSPECIFIED": 0,
+		"INTERNAL_METRIC_KIND_COUNTER":     1,
+		"INTERNAL_METRIC_KIND_GAUGE":       2,
+		"INTERNAL_METRIC_KIND_HISTOGRAM":   3,
+	}
+)
+
+func (x InternalMetricKind) Enum() *InternalMetricKind {
+	p := new(InternalMetricKind)
+	*p = x
+	return p
+}
+
+func (x InternalMetricKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (InternalMetricKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_observability_proto_enumTypes[0].Descriptor()
+}
+
+func (InternalMetricKind) Type() protoreflect.EnumType {
+	return &file_observability_proto_enumTypes[0]
+}
+
+func (x InternalMetricKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use InternalMetricKind.Descriptor instead.
+func (InternalMetricKind) EnumDescriptor() ([]byte, []int) {
+	return file_observability_proto_rawDescGZIP(), []int{0}
+}
+
 type ComponentType int32
 
 const (
@@ -58,11 +110,11 @@ func (x ComponentType) String() string {
 }
 
 func (ComponentType) Descriptor() protoreflect.EnumDescriptor {
-	return file_observability_proto_enumTypes[0].Descriptor()
+	return file_observability_proto_enumTypes[1].Descriptor()
 }
 
 func (ComponentType) Type() protoreflect.EnumType {
-	return &file_observability_proto_enumTypes[0]
+	return &file_observability_proto_enumTypes[1]
 }
 
 func (x ComponentType) Number() protoreflect.EnumNumber {
@@ -71,7 +123,7 @@ func (x ComponentType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ComponentType.Descriptor instead.
 func (ComponentType) EnumDescriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{0}
+	return file_observability_proto_rawDescGZIP(), []int{1}
 }
 
 // Identifies which per-component metric to stream via StreamComponentMetrics.
@@ -129,11 +181,11 @@ func (x MetricName) String() string {
 }
 
 func (MetricName) Descriptor() protoreflect.EnumDescriptor {
-	return file_observability_proto_enumTypes[1].Descriptor()
+	return file_observability_proto_enumTypes[2].Descriptor()
 }
 
 func (MetricName) Type() protoreflect.EnumType {
-	return &file_observability_proto_enumTypes[1]
+	return &file_observability_proto_enumTypes[2]
 }
 
 func (x MetricName) Number() protoreflect.EnumNumber {
@@ -142,7 +194,7 @@ func (x MetricName) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MetricName.Descriptor instead.
 func (MetricName) EnumDescriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{1}
+	return file_observability_proto_rawDescGZIP(), []int{2}
 }
 
 type GetMetaRequest struct {
@@ -313,6 +365,146 @@ func (x *GetAllocationTracingStatusResponse) GetEnabled() bool {
 	return false
 }
 
+type GetCapabilitiesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCapabilitiesRequest) Reset() {
+	*x = GetCapabilitiesRequest{}
+	mi := &file_observability_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCapabilitiesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCapabilitiesRequest) ProtoMessage() {}
+
+func (x *GetCapabilitiesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_observability_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCapabilitiesRequest.ProtoReflect.Descriptor instead.
+func (*GetCapabilitiesRequest) Descriptor() ([]byte, []int) {
+	return file_observability_proto_rawDescGZIP(), []int{4}
+}
+
+type GetCapabilitiesResponse struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	AllocationTracingEnabled bool                   `protobuf:"varint,1,opt,name=allocation_tracing_enabled,json=allocationTracingEnabled,proto3" json:"allocation_tracing_enabled,omitempty"`
+	AvailableMetrics         []*AvailableMetric     `protobuf:"bytes,2,rep,name=available_metrics,json=availableMetrics,proto3" json:"available_metrics,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *GetCapabilitiesResponse) Reset() {
+	*x = GetCapabilitiesResponse{}
+	mi := &file_observability_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCapabilitiesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCapabilitiesResponse) ProtoMessage() {}
+
+func (x *GetCapabilitiesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_observability_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCapabilitiesResponse.ProtoReflect.Descriptor instead.
+func (*GetCapabilitiesResponse) Descriptor() ([]byte, []int) {
+	return file_observability_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetCapabilitiesResponse) GetAllocationTracingEnabled() bool {
+	if x != nil {
+		return x.AllocationTracingEnabled
+	}
+	return false
+}
+
+func (x *GetCapabilitiesResponse) GetAvailableMetrics() []*AvailableMetric {
+	if x != nil {
+		return x.AvailableMetrics
+	}
+	return nil
+}
+
+type AvailableMetric struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Kind          InternalMetricKind     `protobuf:"varint,2,opt,name=kind,proto3,enum=vector.observability.v1.InternalMetricKind" json:"kind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AvailableMetric) Reset() {
+	*x = AvailableMetric{}
+	mi := &file_observability_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AvailableMetric) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AvailableMetric) ProtoMessage() {}
+
+func (x *AvailableMetric) ProtoReflect() protoreflect.Message {
+	mi := &file_observability_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AvailableMetric.ProtoReflect.Descriptor instead.
+func (*AvailableMetric) Descriptor() ([]byte, []int) {
+	return file_observability_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AvailableMetric) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AvailableMetric) GetKind() InternalMetricKind {
+	if x != nil {
+		return x.Kind
+	}
+	return InternalMetricKind_INTERNAL_METRIC_KIND_UNSPECIFIED
+}
+
 type GetComponentsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Maximum number of components to return (0 = no limit)
@@ -323,7 +515,7 @@ type GetComponentsRequest struct {
 
 func (x *GetComponentsRequest) Reset() {
 	*x = GetComponentsRequest{}
-	mi := &file_observability_proto_msgTypes[4]
+	mi := &file_observability_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -335,7 +527,7 @@ func (x *GetComponentsRequest) String() string {
 func (*GetComponentsRequest) ProtoMessage() {}
 
 func (x *GetComponentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[4]
+	mi := &file_observability_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -348,7 +540,7 @@ func (x *GetComponentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetComponentsRequest.ProtoReflect.Descriptor instead.
 func (*GetComponentsRequest) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{4}
+	return file_observability_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetComponentsRequest) GetLimit() int32 {
@@ -367,7 +559,7 @@ type GetComponentsResponse struct {
 
 func (x *GetComponentsResponse) Reset() {
 	*x = GetComponentsResponse{}
-	mi := &file_observability_proto_msgTypes[5]
+	mi := &file_observability_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -379,7 +571,7 @@ func (x *GetComponentsResponse) String() string {
 func (*GetComponentsResponse) ProtoMessage() {}
 
 func (x *GetComponentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[5]
+	mi := &file_observability_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -392,7 +584,7 @@ func (x *GetComponentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetComponentsResponse.ProtoReflect.Descriptor instead.
 func (*GetComponentsResponse) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{5}
+	return file_observability_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetComponentsResponse) GetComponents() []*Component {
@@ -415,7 +607,7 @@ type Component struct {
 
 func (x *Component) Reset() {
 	*x = Component{}
-	mi := &file_observability_proto_msgTypes[6]
+	mi := &file_observability_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -427,7 +619,7 @@ func (x *Component) String() string {
 func (*Component) ProtoMessage() {}
 
 func (x *Component) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[6]
+	mi := &file_observability_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -440,7 +632,7 @@ func (x *Component) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Component.ProtoReflect.Descriptor instead.
 func (*Component) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{6}
+	return file_observability_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Component) GetComponentId() string {
@@ -488,7 +680,7 @@ type Output struct {
 
 func (x *Output) Reset() {
 	*x = Output{}
-	mi := &file_observability_proto_msgTypes[7]
+	mi := &file_observability_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -500,7 +692,7 @@ func (x *Output) String() string {
 func (*Output) ProtoMessage() {}
 
 func (x *Output) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[7]
+	mi := &file_observability_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -513,7 +705,7 @@ func (x *Output) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Output.ProtoReflect.Descriptor instead.
 func (*Output) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{7}
+	return file_observability_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Output) GetOutputId() string {
@@ -542,7 +734,7 @@ type ComponentMetrics struct {
 
 func (x *ComponentMetrics) Reset() {
 	*x = ComponentMetrics{}
-	mi := &file_observability_proto_msgTypes[8]
+	mi := &file_observability_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -554,7 +746,7 @@ func (x *ComponentMetrics) String() string {
 func (*ComponentMetrics) ProtoMessage() {}
 
 func (x *ComponentMetrics) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[8]
+	mi := &file_observability_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +759,7 @@ func (x *ComponentMetrics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComponentMetrics.ProtoReflect.Descriptor instead.
 func (*ComponentMetrics) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{8}
+	return file_observability_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ComponentMetrics) GetReceivedBytesTotal() int64 {
@@ -608,7 +800,7 @@ type StreamComponentAllocatedBytesRequest struct {
 
 func (x *StreamComponentAllocatedBytesRequest) Reset() {
 	*x = StreamComponentAllocatedBytesRequest{}
-	mi := &file_observability_proto_msgTypes[9]
+	mi := &file_observability_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -620,7 +812,7 @@ func (x *StreamComponentAllocatedBytesRequest) String() string {
 func (*StreamComponentAllocatedBytesRequest) ProtoMessage() {}
 
 func (x *StreamComponentAllocatedBytesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[9]
+	mi := &file_observability_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -633,7 +825,7 @@ func (x *StreamComponentAllocatedBytesRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use StreamComponentAllocatedBytesRequest.ProtoReflect.Descriptor instead.
 func (*StreamComponentAllocatedBytesRequest) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{9}
+	return file_observability_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *StreamComponentAllocatedBytesRequest) GetIntervalMs() int32 {
@@ -654,7 +846,7 @@ type StreamComponentMetricsRequest struct {
 
 func (x *StreamComponentMetricsRequest) Reset() {
 	*x = StreamComponentMetricsRequest{}
-	mi := &file_observability_proto_msgTypes[10]
+	mi := &file_observability_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -666,7 +858,7 @@ func (x *StreamComponentMetricsRequest) String() string {
 func (*StreamComponentMetricsRequest) ProtoMessage() {}
 
 func (x *StreamComponentMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[10]
+	mi := &file_observability_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -679,7 +871,7 @@ func (x *StreamComponentMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamComponentMetricsRequest.ProtoReflect.Descriptor instead.
 func (*StreamComponentMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{10}
+	return file_observability_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *StreamComponentMetricsRequest) GetIntervalMs() int32 {
@@ -708,7 +900,7 @@ type TotalMetric struct {
 
 func (x *TotalMetric) Reset() {
 	*x = TotalMetric{}
-	mi := &file_observability_proto_msgTypes[11]
+	mi := &file_observability_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -720,7 +912,7 @@ func (x *TotalMetric) String() string {
 func (*TotalMetric) ProtoMessage() {}
 
 func (x *TotalMetric) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[11]
+	mi := &file_observability_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -733,7 +925,7 @@ func (x *TotalMetric) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TotalMetric.ProtoReflect.Descriptor instead.
 func (*TotalMetric) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{11}
+	return file_observability_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *TotalMetric) GetValue() int64 {
@@ -762,7 +954,7 @@ type ThroughputMetric struct {
 
 func (x *ThroughputMetric) Reset() {
 	*x = ThroughputMetric{}
-	mi := &file_observability_proto_msgTypes[12]
+	mi := &file_observability_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -774,7 +966,7 @@ func (x *ThroughputMetric) String() string {
 func (*ThroughputMetric) ProtoMessage() {}
 
 func (x *ThroughputMetric) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[12]
+	mi := &file_observability_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -787,7 +979,7 @@ func (x *ThroughputMetric) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThroughputMetric.ProtoReflect.Descriptor instead.
 func (*ThroughputMetric) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{12}
+	return file_observability_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ThroughputMetric) GetValue() float64 {
@@ -818,7 +1010,7 @@ type StreamComponentMetricsResponse struct {
 
 func (x *StreamComponentMetricsResponse) Reset() {
 	*x = StreamComponentMetricsResponse{}
-	mi := &file_observability_proto_msgTypes[13]
+	mi := &file_observability_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -830,7 +1022,7 @@ func (x *StreamComponentMetricsResponse) String() string {
 func (*StreamComponentMetricsResponse) ProtoMessage() {}
 
 func (x *StreamComponentMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[13]
+	mi := &file_observability_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -843,7 +1035,7 @@ func (x *StreamComponentMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamComponentMetricsResponse.ProtoReflect.Descriptor instead.
 func (*StreamComponentMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{13}
+	return file_observability_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *StreamComponentMetricsResponse) GetComponentId() string {
@@ -904,7 +1096,7 @@ type StreamHeartbeatRequest struct {
 
 func (x *StreamHeartbeatRequest) Reset() {
 	*x = StreamHeartbeatRequest{}
-	mi := &file_observability_proto_msgTypes[14]
+	mi := &file_observability_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -916,7 +1108,7 @@ func (x *StreamHeartbeatRequest) String() string {
 func (*StreamHeartbeatRequest) ProtoMessage() {}
 
 func (x *StreamHeartbeatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[14]
+	mi := &file_observability_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -929,7 +1121,7 @@ func (x *StreamHeartbeatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamHeartbeatRequest.ProtoReflect.Descriptor instead.
 func (*StreamHeartbeatRequest) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{14}
+	return file_observability_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *StreamHeartbeatRequest) GetIntervalMs() int32 {
@@ -948,7 +1140,7 @@ type StreamHeartbeatResponse struct {
 
 func (x *StreamHeartbeatResponse) Reset() {
 	*x = StreamHeartbeatResponse{}
-	mi := &file_observability_proto_msgTypes[15]
+	mi := &file_observability_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -960,7 +1152,7 @@ func (x *StreamHeartbeatResponse) String() string {
 func (*StreamHeartbeatResponse) ProtoMessage() {}
 
 func (x *StreamHeartbeatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[15]
+	mi := &file_observability_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -973,7 +1165,7 @@ func (x *StreamHeartbeatResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamHeartbeatResponse.ProtoReflect.Descriptor instead.
 func (*StreamHeartbeatResponse) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{15}
+	return file_observability_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *StreamHeartbeatResponse) GetUtc() *timestamppb.Timestamp {
@@ -993,7 +1185,7 @@ type StreamUptimeRequest struct {
 
 func (x *StreamUptimeRequest) Reset() {
 	*x = StreamUptimeRequest{}
-	mi := &file_observability_proto_msgTypes[16]
+	mi := &file_observability_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1005,7 +1197,7 @@ func (x *StreamUptimeRequest) String() string {
 func (*StreamUptimeRequest) ProtoMessage() {}
 
 func (x *StreamUptimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[16]
+	mi := &file_observability_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1018,7 +1210,7 @@ func (x *StreamUptimeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamUptimeRequest.ProtoReflect.Descriptor instead.
 func (*StreamUptimeRequest) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{16}
+	return file_observability_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *StreamUptimeRequest) GetIntervalMs() int32 {
@@ -1037,7 +1229,7 @@ type StreamUptimeResponse struct {
 
 func (x *StreamUptimeResponse) Reset() {
 	*x = StreamUptimeResponse{}
-	mi := &file_observability_proto_msgTypes[17]
+	mi := &file_observability_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1049,7 +1241,7 @@ func (x *StreamUptimeResponse) String() string {
 func (*StreamUptimeResponse) ProtoMessage() {}
 
 func (x *StreamUptimeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[17]
+	mi := &file_observability_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1062,7 +1254,7 @@ func (x *StreamUptimeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamUptimeResponse.ProtoReflect.Descriptor instead.
 func (*StreamUptimeResponse) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{17}
+	return file_observability_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *StreamUptimeResponse) GetUptimeSeconds() int64 {
@@ -1082,7 +1274,7 @@ type StreamComponentAllocatedBytesResponse struct {
 
 func (x *StreamComponentAllocatedBytesResponse) Reset() {
 	*x = StreamComponentAllocatedBytesResponse{}
-	mi := &file_observability_proto_msgTypes[18]
+	mi := &file_observability_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1094,7 +1286,7 @@ func (x *StreamComponentAllocatedBytesResponse) String() string {
 func (*StreamComponentAllocatedBytesResponse) ProtoMessage() {}
 
 func (x *StreamComponentAllocatedBytesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[18]
+	mi := &file_observability_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1107,7 +1299,7 @@ func (x *StreamComponentAllocatedBytesResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use StreamComponentAllocatedBytesResponse.ProtoReflect.Descriptor instead.
 func (*StreamComponentAllocatedBytesResponse) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{18}
+	return file_observability_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *StreamComponentAllocatedBytesResponse) GetComponentId() string {
@@ -1143,7 +1335,7 @@ type StreamOutputEventsRequest struct {
 
 func (x *StreamOutputEventsRequest) Reset() {
 	*x = StreamOutputEventsRequest{}
-	mi := &file_observability_proto_msgTypes[19]
+	mi := &file_observability_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1155,7 +1347,7 @@ func (x *StreamOutputEventsRequest) String() string {
 func (*StreamOutputEventsRequest) ProtoMessage() {}
 
 func (x *StreamOutputEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[19]
+	mi := &file_observability_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1168,7 +1360,7 @@ func (x *StreamOutputEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamOutputEventsRequest.ProtoReflect.Descriptor instead.
 func (*StreamOutputEventsRequest) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{19}
+	return file_observability_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *StreamOutputEventsRequest) GetOutputsPatterns() []string {
@@ -1212,7 +1404,7 @@ type StreamOutputEventsResponse struct {
 
 func (x *StreamOutputEventsResponse) Reset() {
 	*x = StreamOutputEventsResponse{}
-	mi := &file_observability_proto_msgTypes[20]
+	mi := &file_observability_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1224,7 +1416,7 @@ func (x *StreamOutputEventsResponse) String() string {
 func (*StreamOutputEventsResponse) ProtoMessage() {}
 
 func (x *StreamOutputEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[20]
+	mi := &file_observability_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1237,7 +1429,7 @@ func (x *StreamOutputEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamOutputEventsResponse.ProtoReflect.Descriptor instead.
 func (*StreamOutputEventsResponse) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{20}
+	return file_observability_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *StreamOutputEventsResponse) GetEvent() isStreamOutputEventsResponse_Event {
@@ -1294,7 +1486,7 @@ type TappedEvent struct {
 
 func (x *TappedEvent) Reset() {
 	*x = TappedEvent{}
-	mi := &file_observability_proto_msgTypes[21]
+	mi := &file_observability_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1306,7 +1498,7 @@ func (x *TappedEvent) String() string {
 func (*TappedEvent) ProtoMessage() {}
 
 func (x *TappedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[21]
+	mi := &file_observability_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1319,7 +1511,7 @@ func (x *TappedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TappedEvent.ProtoReflect.Descriptor instead.
 func (*TappedEvent) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{21}
+	return file_observability_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *TappedEvent) GetComponentId() string {
@@ -1359,7 +1551,7 @@ type EventNotification struct {
 
 func (x *EventNotification) Reset() {
 	*x = EventNotification{}
-	mi := &file_observability_proto_msgTypes[22]
+	mi := &file_observability_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1371,7 +1563,7 @@ func (x *EventNotification) String() string {
 func (*EventNotification) ProtoMessage() {}
 
 func (x *EventNotification) ProtoReflect() protoreflect.Message {
-	mi := &file_observability_proto_msgTypes[22]
+	mi := &file_observability_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1384,7 +1576,7 @@ func (x *EventNotification) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventNotification.ProtoReflect.Descriptor instead.
 func (*EventNotification) Descriptor() ([]byte, []int) {
-	return file_observability_proto_rawDescGZIP(), []int{22}
+	return file_observability_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *EventNotification) GetMessage() string {
@@ -1405,7 +1597,14 @@ const file_observability_proto_rawDesc = "" +
 	"\bhostname\x18\x02 \x01(\tR\bhostname\"#\n" +
 	"!GetAllocationTracingStatusRequest\">\n" +
 	"\"GetAllocationTracingStatusResponse\x12\x18\n" +
-	"\aenabled\x18\x01 \x01(\bR\aenabled\",\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\"\x18\n" +
+	"\x16GetCapabilitiesRequest\"\xae\x01\n" +
+	"\x17GetCapabilitiesResponse\x12<\n" +
+	"\x1aallocation_tracing_enabled\x18\x01 \x01(\bR\x18allocationTracingEnabled\x12U\n" +
+	"\x11available_metrics\x18\x02 \x03(\v2(.vector.observability.v1.AvailableMetricR\x10availableMetrics\"f\n" +
+	"\x0fAvailableMetric\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12?\n" +
+	"\x04kind\x18\x02 \x01(\x0e2+.vector.observability.v1.InternalMetricKindR\x04kind\",\n" +
 	"\x14GetComponentsRequest\x12\x14\n" +
 	"\x05limit\x18\x01 \x01(\x05R\x05limit\"[\n" +
 	"\x15GetComponentsResponse\x12B\n" +
@@ -1485,7 +1684,12 @@ const file_observability_proto_rawDesc = "" +
 	"\x0ecomponent_kind\x18\x03 \x01(\tR\rcomponentKind\x12)\n" +
 	"\x05event\x18\x04 \x01(\v2\x13.event.EventWrapperR\x05event\"-\n" +
 	"\x11EventNotification\x12\x18\n" +
-	"\amessage\x18\x01 \x01(\tR\amessage*\x81\x01\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage*\xa0\x01\n" +
+	"\x12InternalMetricKind\x12$\n" +
+	" INTERNAL_METRIC_KIND_UNSPECIFIED\x10\x00\x12 \n" +
+	"\x1cINTERNAL_METRIC_KIND_COUNTER\x10\x01\x12\x1e\n" +
+	"\x1aINTERNAL_METRIC_KIND_GAUGE\x10\x02\x12\"\n" +
+	"\x1eINTERNAL_METRIC_KIND_HISTOGRAM\x10\x03*\x81\x01\n" +
 	"\rComponentType\x12\x1e\n" +
 	"\x1aCOMPONENT_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15COMPONENT_TYPE_SOURCE\x10\x01\x12\x1c\n" +
@@ -1502,11 +1706,12 @@ const file_observability_proto_rawDesc = "" +
 	"\x1dMETRIC_NAME_SENT_EVENTS_TOTAL\x10\x06\x12$\n" +
 	" METRIC_NAME_RECEIVED_BYTES_TOTAL\x10\a\x12 \n" +
 	"\x1cMETRIC_NAME_SENT_BYTES_TOTAL\x10\b\x12\x1c\n" +
-	"\x18METRIC_NAME_ERRORS_TOTAL\x10\t2\x95\b\n" +
+	"\x18METRIC_NAME_ERRORS_TOTAL\x10\t2\x8b\t\n" +
 	"\x14ObservabilityService\x12\\\n" +
 	"\aGetMeta\x12'.vector.observability.v1.GetMetaRequest\x1a(.vector.observability.v1.GetMetaResponse\x12n\n" +
 	"\rGetComponents\x12-.vector.observability.v1.GetComponentsRequest\x1a..vector.observability.v1.GetComponentsResponse\x12\x95\x01\n" +
-	"\x1aGetAllocationTracingStatus\x12:.vector.observability.v1.GetAllocationTracingStatusRequest\x1a;.vector.observability.v1.GetAllocationTracingStatusResponse\x12v\n" +
+	"\x1aGetAllocationTracingStatus\x12:.vector.observability.v1.GetAllocationTracingStatusRequest\x1a;.vector.observability.v1.GetAllocationTracingStatusResponse\x12t\n" +
+	"\x0fGetCapabilities\x12/.vector.observability.v1.GetCapabilitiesRequest\x1a0.vector.observability.v1.GetCapabilitiesResponse\x12v\n" +
 	"\x0fStreamHeartbeat\x12/.vector.observability.v1.StreamHeartbeatRequest\x1a0.vector.observability.v1.StreamHeartbeatResponse0\x01\x12m\n" +
 	"\fStreamUptime\x12,.vector.observability.v1.StreamUptimeRequest\x1a-.vector.observability.v1.StreamUptimeResponse0\x01\x12\xa0\x01\n" +
 	"\x1dStreamComponentAllocatedBytes\x12=.vector.observability.v1.StreamComponentAllocatedBytesRequest\x1a>.vector.observability.v1.StreamComponentAllocatedBytesResponse0\x01\x12\x8b\x01\n" +
@@ -1525,74 +1730,82 @@ func file_observability_proto_rawDescGZIP() []byte {
 	return file_observability_proto_rawDescData
 }
 
-var file_observability_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_observability_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_observability_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_observability_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_observability_proto_goTypes = []any{
-	(ComponentType)(0),                            // 0: vector.observability.v1.ComponentType
-	(MetricName)(0),                               // 1: vector.observability.v1.MetricName
-	(*GetMetaRequest)(nil),                        // 2: vector.observability.v1.GetMetaRequest
-	(*GetMetaResponse)(nil),                       // 3: vector.observability.v1.GetMetaResponse
-	(*GetAllocationTracingStatusRequest)(nil),     // 4: vector.observability.v1.GetAllocationTracingStatusRequest
-	(*GetAllocationTracingStatusResponse)(nil),    // 5: vector.observability.v1.GetAllocationTracingStatusResponse
-	(*GetComponentsRequest)(nil),                  // 6: vector.observability.v1.GetComponentsRequest
-	(*GetComponentsResponse)(nil),                 // 7: vector.observability.v1.GetComponentsResponse
-	(*Component)(nil),                             // 8: vector.observability.v1.Component
-	(*Output)(nil),                                // 9: vector.observability.v1.Output
-	(*ComponentMetrics)(nil),                      // 10: vector.observability.v1.ComponentMetrics
-	(*StreamComponentAllocatedBytesRequest)(nil),  // 11: vector.observability.v1.StreamComponentAllocatedBytesRequest
-	(*StreamComponentMetricsRequest)(nil),         // 12: vector.observability.v1.StreamComponentMetricsRequest
-	(*TotalMetric)(nil),                           // 13: vector.observability.v1.TotalMetric
-	(*ThroughputMetric)(nil),                      // 14: vector.observability.v1.ThroughputMetric
-	(*StreamComponentMetricsResponse)(nil),        // 15: vector.observability.v1.StreamComponentMetricsResponse
-	(*StreamHeartbeatRequest)(nil),                // 16: vector.observability.v1.StreamHeartbeatRequest
-	(*StreamHeartbeatResponse)(nil),               // 17: vector.observability.v1.StreamHeartbeatResponse
-	(*StreamUptimeRequest)(nil),                   // 18: vector.observability.v1.StreamUptimeRequest
-	(*StreamUptimeResponse)(nil),                  // 19: vector.observability.v1.StreamUptimeResponse
-	(*StreamComponentAllocatedBytesResponse)(nil), // 20: vector.observability.v1.StreamComponentAllocatedBytesResponse
-	(*StreamOutputEventsRequest)(nil),             // 21: vector.observability.v1.StreamOutputEventsRequest
-	(*StreamOutputEventsResponse)(nil),            // 22: vector.observability.v1.StreamOutputEventsResponse
-	(*TappedEvent)(nil),                           // 23: vector.observability.v1.TappedEvent
-	(*EventNotification)(nil),                     // 24: vector.observability.v1.EventNotification
-	nil,                                           // 25: vector.observability.v1.TotalMetric.OutputTotalsEntry
-	nil,                                           // 26: vector.observability.v1.ThroughputMetric.OutputThroughputsEntry
-	(*timestamppb.Timestamp)(nil),                 // 27: google.protobuf.Timestamp
-	(*EventWrapper)(nil),                          // 28: event.EventWrapper
+	(InternalMetricKind)(0),                       // 0: vector.observability.v1.InternalMetricKind
+	(ComponentType)(0),                            // 1: vector.observability.v1.ComponentType
+	(MetricName)(0),                               // 2: vector.observability.v1.MetricName
+	(*GetMetaRequest)(nil),                        // 3: vector.observability.v1.GetMetaRequest
+	(*GetMetaResponse)(nil),                       // 4: vector.observability.v1.GetMetaResponse
+	(*GetAllocationTracingStatusRequest)(nil),     // 5: vector.observability.v1.GetAllocationTracingStatusRequest
+	(*GetAllocationTracingStatusResponse)(nil),    // 6: vector.observability.v1.GetAllocationTracingStatusResponse
+	(*GetCapabilitiesRequest)(nil),                // 7: vector.observability.v1.GetCapabilitiesRequest
+	(*GetCapabilitiesResponse)(nil),               // 8: vector.observability.v1.GetCapabilitiesResponse
+	(*AvailableMetric)(nil),                       // 9: vector.observability.v1.AvailableMetric
+	(*GetComponentsRequest)(nil),                  // 10: vector.observability.v1.GetComponentsRequest
+	(*GetComponentsResponse)(nil),                 // 11: vector.observability.v1.GetComponentsResponse
+	(*Component)(nil),                             // 12: vector.observability.v1.Component
+	(*Output)(nil),                                // 13: vector.observability.v1.Output
+	(*ComponentMetrics)(nil),                      // 14: vector.observability.v1.ComponentMetrics
+	(*StreamComponentAllocatedBytesRequest)(nil),  // 15: vector.observability.v1.StreamComponentAllocatedBytesRequest
+	(*StreamComponentMetricsRequest)(nil),         // 16: vector.observability.v1.StreamComponentMetricsRequest
+	(*TotalMetric)(nil),                           // 17: vector.observability.v1.TotalMetric
+	(*ThroughputMetric)(nil),                      // 18: vector.observability.v1.ThroughputMetric
+	(*StreamComponentMetricsResponse)(nil),        // 19: vector.observability.v1.StreamComponentMetricsResponse
+	(*StreamHeartbeatRequest)(nil),                // 20: vector.observability.v1.StreamHeartbeatRequest
+	(*StreamHeartbeatResponse)(nil),               // 21: vector.observability.v1.StreamHeartbeatResponse
+	(*StreamUptimeRequest)(nil),                   // 22: vector.observability.v1.StreamUptimeRequest
+	(*StreamUptimeResponse)(nil),                  // 23: vector.observability.v1.StreamUptimeResponse
+	(*StreamComponentAllocatedBytesResponse)(nil), // 24: vector.observability.v1.StreamComponentAllocatedBytesResponse
+	(*StreamOutputEventsRequest)(nil),             // 25: vector.observability.v1.StreamOutputEventsRequest
+	(*StreamOutputEventsResponse)(nil),            // 26: vector.observability.v1.StreamOutputEventsResponse
+	(*TappedEvent)(nil),                           // 27: vector.observability.v1.TappedEvent
+	(*EventNotification)(nil),                     // 28: vector.observability.v1.EventNotification
+	nil,                                           // 29: vector.observability.v1.TotalMetric.OutputTotalsEntry
+	nil,                                           // 30: vector.observability.v1.ThroughputMetric.OutputThroughputsEntry
+	(*timestamppb.Timestamp)(nil),                 // 31: google.protobuf.Timestamp
+	(*EventWrapper)(nil),                          // 32: event.EventWrapper
 }
 var file_observability_proto_depIdxs = []int32{
-	8,  // 0: vector.observability.v1.GetComponentsResponse.components:type_name -> vector.observability.v1.Component
-	0,  // 1: vector.observability.v1.Component.component_type:type_name -> vector.observability.v1.ComponentType
-	9,  // 2: vector.observability.v1.Component.outputs:type_name -> vector.observability.v1.Output
-	10, // 3: vector.observability.v1.Component.metrics:type_name -> vector.observability.v1.ComponentMetrics
-	1,  // 4: vector.observability.v1.StreamComponentMetricsRequest.metric:type_name -> vector.observability.v1.MetricName
-	25, // 5: vector.observability.v1.TotalMetric.output_totals:type_name -> vector.observability.v1.TotalMetric.OutputTotalsEntry
-	26, // 6: vector.observability.v1.ThroughputMetric.output_throughputs:type_name -> vector.observability.v1.ThroughputMetric.OutputThroughputsEntry
-	13, // 7: vector.observability.v1.StreamComponentMetricsResponse.total:type_name -> vector.observability.v1.TotalMetric
-	14, // 8: vector.observability.v1.StreamComponentMetricsResponse.throughput:type_name -> vector.observability.v1.ThroughputMetric
-	27, // 9: vector.observability.v1.StreamHeartbeatResponse.utc:type_name -> google.protobuf.Timestamp
-	23, // 10: vector.observability.v1.StreamOutputEventsResponse.tapped_event:type_name -> vector.observability.v1.TappedEvent
-	24, // 11: vector.observability.v1.StreamOutputEventsResponse.notification:type_name -> vector.observability.v1.EventNotification
-	28, // 12: vector.observability.v1.TappedEvent.event:type_name -> event.EventWrapper
-	2,  // 13: vector.observability.v1.ObservabilityService.GetMeta:input_type -> vector.observability.v1.GetMetaRequest
-	6,  // 14: vector.observability.v1.ObservabilityService.GetComponents:input_type -> vector.observability.v1.GetComponentsRequest
-	4,  // 15: vector.observability.v1.ObservabilityService.GetAllocationTracingStatus:input_type -> vector.observability.v1.GetAllocationTracingStatusRequest
-	16, // 16: vector.observability.v1.ObservabilityService.StreamHeartbeat:input_type -> vector.observability.v1.StreamHeartbeatRequest
-	18, // 17: vector.observability.v1.ObservabilityService.StreamUptime:input_type -> vector.observability.v1.StreamUptimeRequest
-	11, // 18: vector.observability.v1.ObservabilityService.StreamComponentAllocatedBytes:input_type -> vector.observability.v1.StreamComponentAllocatedBytesRequest
-	12, // 19: vector.observability.v1.ObservabilityService.StreamComponentMetrics:input_type -> vector.observability.v1.StreamComponentMetricsRequest
-	21, // 20: vector.observability.v1.ObservabilityService.StreamOutputEvents:input_type -> vector.observability.v1.StreamOutputEventsRequest
-	3,  // 21: vector.observability.v1.ObservabilityService.GetMeta:output_type -> vector.observability.v1.GetMetaResponse
-	7,  // 22: vector.observability.v1.ObservabilityService.GetComponents:output_type -> vector.observability.v1.GetComponentsResponse
-	5,  // 23: vector.observability.v1.ObservabilityService.GetAllocationTracingStatus:output_type -> vector.observability.v1.GetAllocationTracingStatusResponse
-	17, // 24: vector.observability.v1.ObservabilityService.StreamHeartbeat:output_type -> vector.observability.v1.StreamHeartbeatResponse
-	19, // 25: vector.observability.v1.ObservabilityService.StreamUptime:output_type -> vector.observability.v1.StreamUptimeResponse
-	20, // 26: vector.observability.v1.ObservabilityService.StreamComponentAllocatedBytes:output_type -> vector.observability.v1.StreamComponentAllocatedBytesResponse
-	15, // 27: vector.observability.v1.ObservabilityService.StreamComponentMetrics:output_type -> vector.observability.v1.StreamComponentMetricsResponse
-	22, // 28: vector.observability.v1.ObservabilityService.StreamOutputEvents:output_type -> vector.observability.v1.StreamOutputEventsResponse
-	21, // [21:29] is the sub-list for method output_type
-	13, // [13:21] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	9,  // 0: vector.observability.v1.GetCapabilitiesResponse.available_metrics:type_name -> vector.observability.v1.AvailableMetric
+	0,  // 1: vector.observability.v1.AvailableMetric.kind:type_name -> vector.observability.v1.InternalMetricKind
+	12, // 2: vector.observability.v1.GetComponentsResponse.components:type_name -> vector.observability.v1.Component
+	1,  // 3: vector.observability.v1.Component.component_type:type_name -> vector.observability.v1.ComponentType
+	13, // 4: vector.observability.v1.Component.outputs:type_name -> vector.observability.v1.Output
+	14, // 5: vector.observability.v1.Component.metrics:type_name -> vector.observability.v1.ComponentMetrics
+	2,  // 6: vector.observability.v1.StreamComponentMetricsRequest.metric:type_name -> vector.observability.v1.MetricName
+	29, // 7: vector.observability.v1.TotalMetric.output_totals:type_name -> vector.observability.v1.TotalMetric.OutputTotalsEntry
+	30, // 8: vector.observability.v1.ThroughputMetric.output_throughputs:type_name -> vector.observability.v1.ThroughputMetric.OutputThroughputsEntry
+	17, // 9: vector.observability.v1.StreamComponentMetricsResponse.total:type_name -> vector.observability.v1.TotalMetric
+	18, // 10: vector.observability.v1.StreamComponentMetricsResponse.throughput:type_name -> vector.observability.v1.ThroughputMetric
+	31, // 11: vector.observability.v1.StreamHeartbeatResponse.utc:type_name -> google.protobuf.Timestamp
+	27, // 12: vector.observability.v1.StreamOutputEventsResponse.tapped_event:type_name -> vector.observability.v1.TappedEvent
+	28, // 13: vector.observability.v1.StreamOutputEventsResponse.notification:type_name -> vector.observability.v1.EventNotification
+	32, // 14: vector.observability.v1.TappedEvent.event:type_name -> event.EventWrapper
+	3,  // 15: vector.observability.v1.ObservabilityService.GetMeta:input_type -> vector.observability.v1.GetMetaRequest
+	10, // 16: vector.observability.v1.ObservabilityService.GetComponents:input_type -> vector.observability.v1.GetComponentsRequest
+	5,  // 17: vector.observability.v1.ObservabilityService.GetAllocationTracingStatus:input_type -> vector.observability.v1.GetAllocationTracingStatusRequest
+	7,  // 18: vector.observability.v1.ObservabilityService.GetCapabilities:input_type -> vector.observability.v1.GetCapabilitiesRequest
+	20, // 19: vector.observability.v1.ObservabilityService.StreamHeartbeat:input_type -> vector.observability.v1.StreamHeartbeatRequest
+	22, // 20: vector.observability.v1.ObservabilityService.StreamUptime:input_type -> vector.observability.v1.StreamUptimeRequest
+	15, // 21: vector.observability.v1.ObservabilityService.StreamComponentAllocatedBytes:input_type -> vector.observability.v1.StreamComponentAllocatedBytesRequest
+	16, // 22: vector.observability.v1.ObservabilityService.StreamComponentMetrics:input_type -> vector.observability.v1.StreamComponentMetricsRequest
+	25, // 23: vector.observability.v1.ObservabilityService.StreamOutputEvents:input_type -> vector.observability.v1.StreamOutputEventsRequest
+	4,  // 24: vector.observability.v1.ObservabilityService.GetMeta:output_type -> vector.observability.v1.GetMetaResponse
+	11, // 25: vector.observability.v1.ObservabilityService.GetComponents:output_type -> vector.observability.v1.GetComponentsResponse
+	6,  // 26: vector.observability.v1.ObservabilityService.GetAllocationTracingStatus:output_type -> vector.observability.v1.GetAllocationTracingStatusResponse
+	8,  // 27: vector.observability.v1.ObservabilityService.GetCapabilities:output_type -> vector.observability.v1.GetCapabilitiesResponse
+	21, // 28: vector.observability.v1.ObservabilityService.StreamHeartbeat:output_type -> vector.observability.v1.StreamHeartbeatResponse
+	23, // 29: vector.observability.v1.ObservabilityService.StreamUptime:output_type -> vector.observability.v1.StreamUptimeResponse
+	24, // 30: vector.observability.v1.ObservabilityService.StreamComponentAllocatedBytes:output_type -> vector.observability.v1.StreamComponentAllocatedBytesResponse
+	19, // 31: vector.observability.v1.ObservabilityService.StreamComponentMetrics:output_type -> vector.observability.v1.StreamComponentMetricsResponse
+	26, // 32: vector.observability.v1.ObservabilityService.StreamOutputEvents:output_type -> vector.observability.v1.StreamOutputEventsResponse
+	24, // [24:33] is the sub-list for method output_type
+	15, // [15:24] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_observability_proto_init() }
@@ -1601,12 +1814,12 @@ func file_observability_proto_init() {
 		return
 	}
 	file_event_proto_init()
-	file_observability_proto_msgTypes[8].OneofWrappers = []any{}
-	file_observability_proto_msgTypes[13].OneofWrappers = []any{
+	file_observability_proto_msgTypes[11].OneofWrappers = []any{}
+	file_observability_proto_msgTypes[16].OneofWrappers = []any{
 		(*StreamComponentMetricsResponse_Total)(nil),
 		(*StreamComponentMetricsResponse_Throughput)(nil),
 	}
-	file_observability_proto_msgTypes[20].OneofWrappers = []any{
+	file_observability_proto_msgTypes[23].OneofWrappers = []any{
 		(*StreamOutputEventsResponse_TappedEvent)(nil),
 		(*StreamOutputEventsResponse_Notification)(nil),
 	}
@@ -1615,8 +1828,8 @@ func file_observability_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_observability_proto_rawDesc), len(file_observability_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   25,
+			NumEnums:      3,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

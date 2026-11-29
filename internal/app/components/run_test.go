@@ -74,6 +74,10 @@ func (componentsNoopClient) Topology(context.Context, string, vectorapi.Topology
 	return nil, nil
 }
 
+func (componentsNoopClient) GetCapabilities(context.Context, string) (*vectorapi.GetCapabilitiesResponse, error) {
+	return nil, nil
+}
+
 func TestListSourceComponentsUsesSourceAPIClient(t *testing.T) {
 	var gotAPI string
 	r := NewRunner(func(api string) (vectorapi.Client, error) {

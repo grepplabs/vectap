@@ -8,8 +8,6 @@ import (
 
 func NewClient(api string) (Client, error) {
 	switch api {
-	case string(runconfig.VectorAPIGraphQL):
-		return NewGraphQLWSClient(), nil
 	case string(runconfig.VectorAPIGrpc):
 		return NewGRPCClient(), nil
 	default:

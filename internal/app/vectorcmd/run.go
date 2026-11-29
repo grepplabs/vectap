@@ -469,7 +469,7 @@ func expandRunConfigs(cfg Config) ([]Config, error) {
 
 func normalizeVectorURL(raw string) (string, error) {
 	if !strings.Contains(raw, "://") {
-		return strings.TrimSuffix(raw, "/graphql"), nil
+		return raw, nil
 	}
 
 	u, err := url.Parse(raw)
